@@ -13,9 +13,4 @@ $label = isset( $args['label'] ) ? $args['label'] : '';
 		<h1><?php echo esc_html( $hero['title'] ); ?></h1>
 		<p class="lead"><?php echo esc_html( $hero['text'] ); ?></p>
 	</div>
-	<div aria-hidden="true" class="wave">
-		<svg preserveAspectRatio="none" viewBox="0 0 1440 120">
-			<path d="M0,58 C130,92 230,82 360,48 C520,8 640,14 790,57 C940,100 1060,97 1210,53 C1320,22 1380,28 1440,40 L1440,120 L0,120 Z" fill="currentColor"></path>
-		</svg>
-	</div>
 </section>

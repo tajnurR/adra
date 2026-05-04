@@ -331,7 +331,7 @@ p{
 
 .hero{
   position:relative;
-  min-height:clamp(580px,76vh,780px);
+  min-height:max(620px,calc(100svh - 124px));
   overflow:hidden;
   background:var(--soft)}
 
@@ -357,7 +357,10 @@ p{
   position:relative;
   z-index:2;
   max-width:690px;
-  padding:6rem 0 9rem}
+  padding:5.5rem 0 8.25rem}
+
+.logo-section{
+  padding-top:2rem}
 
 .hero-actions{
   display:flex;
@@ -426,18 +429,6 @@ p{
   width:28px;
   background:var(--accent)}
 
-.wave{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:-1px;
-  z-index:3;
-  color:#fff}
-
-.wave svg{
-  width:100%;
-  height:auto}
-
 .page-hero{
   position:relative;
   min-height:clamp(360px,48vw,540px);
@@ -476,7 +467,7 @@ p{
 .logo-panel{
   position:relative;
   z-index:7;
-  margin-top:-38px;
+  margin-top:0;
   background:rgba(255,255,255,.96);
   border:1px solid rgba(18,36,51,.08);
   border-radius:var(--r2);
@@ -1009,26 +1000,51 @@ p{
 
 .footer{
   position:relative;
-  margin-top:var(--section);
+  margin-top:clamp(6rem,10vw,8.5rem);
   background:var(--dark);
   color:#fff;
-  padding-top:100px;
-  overflow:hidden}
-
-.footer .wave{
-  top:-1px;
-  bottom:auto;
-  transform:rotate(180deg);
-  color:#fff}
+  padding-top:3.2rem;
+  overflow:visible}
 
 .footer-grid{
   display:grid;
   grid-template-columns:1.2fr .75fr .95fr 1.15fr 1.15fr;
   gap:clamp(1.2rem,3vw,2.4rem);
+  padding-top:0;
   padding-bottom:2.5rem}
+
+.footer-brand{
+  max-width:320px}
+
+.footer .brand{
+  color:#fff}
+
+.footer .brand .custom-logo{
+  display:block;
+  max-height:56px;
+  width:auto}
+
+.footer .mark{
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+
+.footer .brand small{
+  color:rgba(255,255,255,.64)}
+
+.footer-highlight{
+  margin-top:1.25rem}
+
+.footer-highlight b{
+  color:#fff}
 
 .footer h3,.footer .brand{
   color:#fff}
+
+.footer h3{
+  margin-bottom:1rem;
+  font-size:clamp(1.35rem,2vw,1.8rem);
+  line-height:1.1}
 
 .footer p,.footer a,.bottom{
   color:rgba(255,255,255,.68)}
@@ -1042,6 +1058,44 @@ p{
   padding:0;
   display:grid;
   gap:.4rem}
+
+.footer .menu,
+.footer ul.menu{
+  display:grid !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  justify-content:start !important;
+  align-items:start !important;
+  flex-direction:column !important;
+  gap:.6rem !important}
+
+.footer .menu span{
+  display:none !important}
+
+.footer-nav ul{
+  gap:.6rem}
+
+.footer-nav li{
+  list-style:none}
+
+.footer-nav a{
+  display:inline-flex;
+  line-height:1.55}
+
+.footer-office p{
+  margin-bottom:1rem;
+  line-height:1.6}
+
+.footer-newsletter__label{
+  margin-top:.3rem;
+  margin-bottom:.8rem}
 
 .social{
   display:flex;
@@ -1101,6 +1155,43 @@ p{
 .reveal.visible{
   opacity:1;
   transform:none}
+
+@media(max-height:820px) and (min-width:901px){
+  .hero{
+  min-height:calc(100svh - 124px)}
+
+  .hero-content{
+  max-width:560px;
+  padding:2.75rem 0 5.25rem}
+
+  .hero h1{
+  font-size:clamp(2.75rem,5vw,4.35rem);
+  line-height:.98}
+
+  .hero .kicker{
+  margin-bottom:.55rem}
+
+  .hero .lead{
+  font-size:1rem;
+  max-width:520px}
+
+  .hero-actions{
+  gap:.8rem;
+  margin-top:1.25rem}
+
+  .hero .btn{
+  min-height:44px;
+  padding:.75rem 1.05rem}
+
+  .hero .note{
+  display:none}
+
+  .slider-controls{
+  bottom:86px}
+
+  .dots{
+  bottom:34px}
+}
 
 @media(max-width:1100px){
   .mini-cards{
@@ -1187,6 +1278,9 @@ p{
 .footer-grid{
   grid-template-columns:repeat(2,1fr)}
 
+.footer-brand{
+  max-width:none}
+
 .banner{
   grid-template-columns:1fr}
 
@@ -1203,7 +1297,7 @@ p{
   width:min(100% - 1.2rem,var(--max))}
 
 .hero{
-  min-height:650px}
+  min-height:max(600px,calc(100svh - 104px))}
 
 .slide,.page-hero:before{
   background-image:linear-gradient(0deg,rgba(246,248,247,.97),rgba(246,248,247,.76)),var(--img)}

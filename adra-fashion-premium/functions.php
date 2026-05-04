@@ -11,6 +11,12 @@ function adraf_asset_url( $path ) {
 	return trailingslashit( ADRAF_THEME_URI ) . ltrim( $path, '/' );
 }
 
+function adraf_asset_version( $relative_path ) {
+	$file = trailingslashit( ADRAF_THEME_DIR ) . ltrim( $relative_path, '/' );
+
+	return file_exists( $file ) ? (string) filemtime( $file ) : ADRAF_THEME_VERSION;
+}
+
 function adraf_map_allowed_html() {
 	$allowed = wp_kses_allowed_html( 'post' );
 
@@ -378,11 +384,11 @@ function adraf_inline_design_css() {
 }
 
 function adraf_enqueue_assets() {
-	wp_enqueue_style( 'adraf-style', get_stylesheet_uri(), array(), ADRAF_THEME_VERSION );
-	wp_enqueue_style( 'adraf-template', ADRAF_THEME_URI . '/assets/css/template.css', array( 'adraf-style' ), ADRAF_THEME_VERSION );
-	wp_enqueue_style( 'adraf-theme', ADRAF_THEME_URI . '/assets/css/theme.css', array( 'adraf-template' ), ADRAF_THEME_VERSION );
+	wp_enqueue_style( 'adraf-style', get_stylesheet_uri(), array(), adraf_asset_version( 'style.css' ) );
+	wp_enqueue_style( 'adraf-template', ADRAF_THEME_URI . '/assets/css/template.css', array( 'adraf-style' ), adraf_asset_version( 'assets/css/template.css' ) );
+	wp_enqueue_style( 'adraf-theme', ADRAF_THEME_URI . '/assets/css/theme.css', array( 'adraf-template' ), adraf_asset_version( 'assets/css/theme.css' ) );
 	wp_add_inline_style( 'adraf-theme', adraf_inline_design_css() );
-	wp_enqueue_script( 'adraf-template', ADRAF_THEME_URI . '/assets/js/template.js', array(), ADRAF_THEME_VERSION, true );
+	wp_enqueue_script( 'adraf-template', ADRAF_THEME_URI . '/assets/js/template.js', array(), adraf_asset_version( 'assets/js/template.js' ), true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
@@ -391,7 +397,7 @@ function adraf_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'adraf_enqueue_assets' );
 
 function adraf_enqueue_editor_assets() {
-	wp_enqueue_style( 'adraf-editor', ADRAF_THEME_URI . '/assets/css/editor-style.css', array(), ADRAF_THEME_VERSION );
+	wp_enqueue_style( 'adraf-editor', ADRAF_THEME_URI . '/assets/css/editor-style.css', array(), adraf_asset_version( 'assets/css/editor-style.css' ) );
 }
 add_action( 'enqueue_block_editor_assets', 'adraf_enqueue_editor_assets' );
 
