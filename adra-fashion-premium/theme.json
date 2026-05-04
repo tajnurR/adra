@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "1180px",
+      "wideSize": "1360px"
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true,
+      "units": ["px", "rem", "em", "%", "vw", "vh"]
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        {"slug": "ink", "name": "Ink", "color": "#122433"},
+        {"slug": "ink-2", "name": "Ink 2", "color": "#233644"},
+        {"slug": "muted", "name": "Muted", "color": "#697883"},
+        {"slug": "white", "name": "White", "color": "#ffffff"},
+        {"slug": "soft", "name": "Soft", "color": "#f6f8f7"},
+        {"slug": "card", "name": "Card", "color": "#f2f4f3"},
+        {"slug": "line", "name": "Line", "color": "#dfe9e8"},
+        {"slug": "mint", "name": "Mint", "color": "#edf6f6"},
+        {"slug": "blush", "name": "Blush", "color": "#fff0ea"},
+        {"slug": "accent", "name": "Accent", "color": "#ef6b4d"},
+        {"slug": "accent-2", "name": "Accent 2", "color": "#cf5539"},
+        {"slug": "dark", "name": "Dark", "color": "#171416"}
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "fluid": false,
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Inter\", \"Segoe UI\", Roboto, Arial, sans-serif",
+          "name": "Inter",
+          "slug": "inter"
+        }
+      ],
+      "fontSizes": [
+        {"slug": "small", "size": "0.875rem", "name": "Small"},
+        {"slug": "medium", "size": "1rem", "name": "Medium"},
+        {"slug": "large", "size": "1.25rem", "name": "Large"},
+        {"slug": "x-large", "size": "2rem", "name": "XL"}
+      ]
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--inter)",
+      "lineHeight": "1.65"
+    },
+    "color": {
+      "text": "var(--wp--preset--color--ink)",
+      "background": "var(--wp--preset--color--white)"
+    },
+    "elements": {
+      "button": {
+        "border": {
+          "radius": "999px"
+        },
+        "spacing": {
+          "padding": {
+            "top": "0.85rem",
+            "right": "1.25rem",
+            "bottom": "0.85rem",
+            "left": "1.25rem"
+          }
+        },
+        "typography": {
+          "fontWeight": "900",
+          "textTransform": "uppercase"
+        },
+        "color": {
+          "background": "var(--wp--preset--color--accent)",
+          "text": "var(--wp--preset--color--white)"
+        }
+      }
+    }
+  }
+}
